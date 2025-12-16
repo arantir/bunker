@@ -1,0 +1,126 @@
+Привет. Я хочу написать андроид приложение на котлине. Вот что есть.
+
+G:\maul ad\androidPrj\bunker\build.gradle
+
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:4.2.2'
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:1.7.20"
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}
+
+G:\maul ad\androidPrj\bunker\app\build.gradle
+
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    compileSdk 33
+
+    defaultConfig {
+        applicationId "com.example.mybunkerapp"
+        minSdk 16
+        targetSdk 33
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    kotlinOptions {
+        jvmTarget = '1.8'
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'androidx.core:core-ktx:1.9.0'
+}
+
+G:\maul ad\androidPrj\bunker\app\src\main\AndroidManifest.xml
+
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.mybunkerapp">
+
+    <application
+        android:label="@string/app_name"
+        android:theme="@style/Theme.AppCompat.Light">
+        <activity
+            android:name="MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>
+
+G:\maul ad\androidPrj\bunker\app\src\main\res\values\strings.xml
+
+<resources>
+    <string name="app_name">My bunker App</string>
+    <string name="hello_text">Hello bunker!</string>
+</resources>
+
+G:\maul ad\androidPrj\bunker\app\src\main\res\layout\activity_main.xml
+
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/helloTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/hello_text"
+        android:textSize="24sp"
+        android:textStyle="bold" />
+
+</LinearLayout>
+
+G:\maul ad\androidPrj\bunker\app\src\main\java\com\example\myapp\MainActivity.kt
+
+package com.example.mybunkerapp
+import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
+
+class MainActivity : AppCompatActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+    }
+}
+
+Я бы хотел написать приложение для настольной игры бункер. Это приложение должно имитировать конкретного человека - профессия, пол и возраст, особенности здоровья и т.д., на каждую характеристику своя карточка. Наличием других людей в игре как и самим ходом игры для упрощения пренебрежём. Так же уберём из игры карточку особых условий. У нас просто один персонаж со случайным набором свойств. ВАЖНО, он должен сохраняться при сворачивании или закрытии приложения. Обновляться он будет только при нажатии определённой кнопки где нибудь сверху справа. Само по себе приложение это просто карточки с персонажем, всегда в альбомной ориентации. Карточки по умолчанию закрыты, при клике на них они открываются и показывают информацию. При повторном клике закрываются. Для начала вот это давай сделаем. Банк характеристик всех сделай большим, больше чем в оригинальной игре. 

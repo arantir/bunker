@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#3F51B5</color>
+    <color name="colorPrimaryDark">#303F9F</color>
+    <color name="colorAccent">#FF4081</color>
+    
+    <!-- Цвета категорий карточек -->
+    <color name="category_profession">#E3F2FD</color> <!-- Синий -->
+    <color name="category_bio">#E8F5E9</color> <!-- Зеленый -->
+    <color name="category_health">#FFEBEE</color> <!-- Красный -->
+    <color name="category_psychology">#F3E5F5</color> <!-- Фиолетовый -->
+    <color name="category_social">#FFF8E1</color> <!-- Желтый -->
+    <color name="category_baggage">#F5F5F5</color> <!-- Серый -->
+</resources>
